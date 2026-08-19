@@ -1,0 +1,5 @@
+/* Utilities — small reusable token-backed helpers
+   Keep this list short and semantic
+   Do not create a second styling system here */
+
+.u-sr-only { position: absolute; width: var(--line-default); height: var(--line-default); padding: var(--space-0); margin: calc(var(--line-default) * -1); overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: var(--space-0); }

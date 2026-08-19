@@ -1,0 +1,135 @@
+/* Cards — service and project content units
+   Tokens define visual language and spacing
+   Card placement lives in their sections */
+
+.capability-card {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 100%;
+  padding: var(--space-0);
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.capability-card__image {
+  display: flex;
+  position: relative;
+  align-items: end;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: var(--space-4);
+  border-top: var(--line-heavy) solid var(--color-action);
+  background: var(--color-surface-alt);
+}
+
+.capability-card__image::before,
+.capability-card__image::after { position: absolute; content: ""; }
+
+.capability-card__label {
+  position: relative;
+  z-index: 1;
+  color: var(--color-text-muted);
+  font-family: var(--font-utility);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.capability-card__image--plan { background: var(--color-dark-subtle); }
+
+.capability-card__image--plan::before {
+  inset: 18%;
+  background: repeating-linear-gradient(0deg, var(--color-dark-grid) 0, var(--color-dark-grid) var(--line-default), transparent var(--line-default), transparent 18%);
+}
+
+.capability-card__image--plan::after {
+  top: 28%;
+  right: 22%;
+  left: 22%;
+  height: 14%;
+  background: var(--color-accent-soft);
+}
+
+.capability-card__image--plan .capability-card__label { color: var(--color-dark-text); }
+
+.capability-card__image--build { background: var(--color-dark-subtle); }
+
+.capability-card__image--build::before {
+  right: var(--space-8);
+  bottom: var(--space-0);
+  width: 46%;
+  height: 78%;
+  border-inline: var(--line-heavy) solid var(--color-accent-soft);
+  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - var(--line-default)), var(--color-accent-soft) calc(25% - var(--line-default)), var(--color-accent-soft) 25%);
+}
+
+.capability-card__image--build::after {
+  right: var(--space-0);
+  bottom: var(--space-0);
+  width: 72%;
+  height: 58%;
+  border-top: var(--line-heavy) solid var(--color-accent-soft);
+  background: linear-gradient(130deg, transparent 0 42%, var(--color-accent-veil) 42% 44%, transparent 44%);
+}
+
+.capability-card__image--build .capability-card__label { color: var(--color-dark-text); }
+
+.capability-card__image--renew { background: var(--color-art-dark); }
+
+.capability-card__image--renew::before {
+  inset: 22%;
+  border: var(--line-heavy) solid var(--color-accent-soft);
+  border-radius: var(--radius-full);
+}
+
+.capability-card__image--renew::after {
+  right: 28%;
+  bottom: 28%;
+  width: 28%;
+  aspect-ratio: 1;
+  border: var(--line-heavy) solid var(--color-accent-soft);
+  border-radius: var(--radius-full);
+}
+
+.capability-card__image--renew .capability-card__label { color: var(--color-dark-text); }
+
+.capability-card h3 {
+  padding-inline: var(--space-8);
+  padding-top: var(--space-8);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+.capability-card p { margin-top: var(--space-4); padding-inline: var(--space-8); color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.capability-card a {
+  margin-top: auto;
+  padding: var(--space-10) var(--space-8) var(--space-8);
+  color: var(--color-action);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.capability-card a:hover { color: var(--color-action-hover); }
+
+.project-card { display: grid; gap: var(--space-4); }
+.project-card__image { display: flex; position: relative; align-items: end; aspect-ratio: 1.18; overflow: hidden; padding: var(--space-4); background: var(--color-surface-alt); }
+.project-card__image span { position: relative; z-index: 1; color: var(--color-dark-text); font-family: var(--font-utility); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.project-card__image::before, .project-card__image::after { position: absolute; content: ""; }
+.project-card__image--tower { background: var(--color-dark-subtle); }
+.project-card__image--tower::before { right: var(--space-8); bottom: var(--space-0); width: 48%; height: 85%; border-inline: var(--line-heavy) solid var(--color-accent-soft); background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - var(--line-default)), var(--color-accent-soft) calc(25% - var(--line-default)), var(--color-accent-soft) 25%); }
+.project-card__image--tower::after { right: var(--space-0); bottom: var(--space-0); width: 80%; height: 72%; border-top: var(--line-heavy) solid var(--color-accent-soft); background: linear-gradient(130deg, transparent 0 42%, var(--color-accent-veil) 42% 44%, transparent 44%); }
+.project-card__image--campus { background: var(--color-art-dark); }
+.project-card__image--campus::before { right: var(--space-0); bottom: var(--space-0); left: var(--space-0); height: 60%; background: repeating-linear-gradient(90deg, var(--color-art-mid) 0, var(--color-art-mid) calc(20% - var(--line-default)), var(--color-art-light) calc(20% - var(--line-default)), var(--color-art-light) 20%); clip-path: polygon(0 35%, 70% 0, 100% 42%, 100% 100%, 0 100%); }
+.project-card__image--campus::after { top: var(--space-8); right: var(--space-6); width: var(--space-16); height: var(--space-16); border: var(--line-default) solid var(--color-accent-soft); border-radius: var(--radius-full); }
+.project-card__image--hotel { background: var(--color-accent-strong); }
+.project-card__image--hotel::before { right: var(--space-0); bottom: var(--space-0); left: var(--space-0); height: 64%; background: var(--color-surface-alt); clip-path: polygon(0 45%, 22% 26%, 45% 46%, 68% 12%, 100% 44%, 100% 100%, 0 100%); }
+.project-card__image--hotel::after { right: var(--space-6); top: var(--space-5); width: 43%; height: 48%; border-right: var(--line-heavy) solid var(--color-dark); border-bottom: var(--line-heavy) solid var(--color-dark); }
+.project-card__meta { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+.project-card__meta p { font-size: var(--text-md); font-weight: 700; }
+.project-card__meta span { color: var(--color-text-muted); font-family: var(--font-utility); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); text-align: right; text-transform: uppercase; }

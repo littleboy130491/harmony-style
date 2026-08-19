@@ -1,0 +1,29 @@
+/* Work — selected projects on white section */
+
+.work { background: var(--color-surface); }
+
+.section-heading--work > div { align-content: space-between; }
+
+.section-heading--work .button { justify-self: start; width: fit-content; }
+
+.work__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.work__grid .project-card {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  height: 100%;
+}
+
+.work__grid .project-card__link { display: contents; }
+
+.work__grid .project-card__image { aspect-ratio: 1.15; }
+
+@media (max-width: 48rem) {
+  .work__grid { grid-template-columns: 1fr; gap: var(--space-5); }
+}

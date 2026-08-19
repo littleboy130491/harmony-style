@@ -1,0 +1,8 @@
+/* Scope tokens — construction page character
+   Rebind semantic values for a region here
+   No structural layout belongs in this file */
+
+[data-scope="construction"] {
+  --color-action: var(--yellow-500);
+  --color-action-hover: var(--yellow-700);
+}

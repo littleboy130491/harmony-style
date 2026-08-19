@@ -1,0 +1,81 @@
+/* Approach — House Green feature band */
+
+.approach {
+  background: var(--color-dark);
+  color: var(--color-dark-text);
+}
+
+.approach__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.approach__visual {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: clamp(var(--size-visual-mid), 34vw, var(--size-visual-max));
+  overflow: hidden;
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--green-uplift);
+}
+
+.approach__label { display: none; }
+
+.approach__visual::before {
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: linear-gradient(160deg, var(--green-accent), var(--green-starbucks));
+  content: "";
+}
+
+.approach__structure { display: none; }
+
+.approach__content {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+}
+
+.approach__content .eyebrow { color: var(--color-text-on-dark-muted); }
+
+.approach__content h2 {
+  max-width: var(--size-reading);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+
+.approach__content h2 em { color: var(--white); }
+
+.approach__content > p:not(.eyebrow) {
+  max-width: var(--size-reading);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-body-lg);
+}
+
+.approach__content .button { margin-top: var(--space-2); }
+
+.approach__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 48rem) {
+  .approach__grid { grid-template-columns: 1fr; gap: var(--space-5); }
+  .approach__content { padding-block: var(--space-0); }
+}

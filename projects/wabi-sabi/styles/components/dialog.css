@@ -1,0 +1,9 @@
+/* Dialog — story placeholder interaction
+   Tokens define the surface and typography
+   Trigger location belongs in its section */
+
+.story-dialog { width: min(calc(100% - var(--space-8)), var(--size-reading)); padding: var(--space-12); border: var(--line-default) solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-lg); }
+.story-dialog::backdrop { background: var(--color-overlay); }
+.story-dialog h2 { max-width: var(--size-reading); margin-block: var(--space-6); font-family: var(--font-heading); font-size: var(--text-xl); font-weight: var(--weight-heading); letter-spacing: var(--tracking-display); line-height: var(--leading-tight); }
+.story-dialog p:last-child { color: var(--color-text-muted); }
+.story-dialog__close { position: absolute; top: var(--space-4); right: var(--space-4); width: var(--space-8); height: var(--space-8); padding: var(--space-0); border: var(--line-default) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); cursor: pointer; font-size: var(--text-lg); line-height: var(--leading-tight); }

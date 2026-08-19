@@ -1,0 +1,15 @@
+/* Scope tokens — wabi-sabi page character
+   Rebind semantic values for a region here
+   No structural layout belongs in this file */
+
+[data-scope="wabi-sabi"] {
+  --color-action: var(--clay-600);
+  --color-action-hover: var(--clay-700);
+  --color-accent-em: var(--moss-400);
+  --color-stat: var(--moss-600);
+  --font-heading: var(--font-display);
+  --font-body: var(--font-sans);
+  --font-utility: var(--font-sans);
+  --weight-heading: 300;
+  --weight-body: 300;
+}

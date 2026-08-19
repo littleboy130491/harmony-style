@@ -1,0 +1,72 @@
+/* Footer — House Green bookend with gold accent option */
+
+.footer {
+  padding-top: var(--space-6);
+  background: var(--color-dark);
+  color: var(--color-dark-text);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  padding-bottom: var(--space-6);
+}
+
+.brand--footer { color: var(--color-dark-text); }
+
+.footer__grid > div:first-child > p {
+  margin-top: var(--space-3);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--text-sm);
+}
+
+.footer__office {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.footer__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.footer__links a,
+.footer__office a {
+  width: fit-content;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.footer__links a:hover,
+.footer__office a:hover { color: var(--color-rewards); }
+
+.footer__office p {
+  color: var(--color-text-on-dark-muted);
+  font-family: var(--font-utility);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.footer__base {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-top: var(--line-default) solid rgb(255 255 255 / 12%);
+  color: var(--color-text-on-dark-muted);
+  font-family: var(--font-utility);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+@media (max-width: 48rem) {
+  .footer__grid { grid-template-columns: 1fr; gap: var(--space-5); }
+  .footer__base { flex-direction: column; }
+}

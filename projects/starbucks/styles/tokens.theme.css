@@ -1,0 +1,10 @@
+/* Theme tokens — future appearance modes
+   Rebind semantic tokens here only
+   No component styling belongs in this file */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-normal: 1ms;
+  }
+}

@@ -1,0 +1,52 @@
+/* Contact — House Green closing band with inverted CTAs */
+
+.contact {
+  display: grid;
+  grid-template-areas: "main";
+  position: relative;
+  min-height: clamp(var(--size-visual-mid), 38vw, var(--size-visual-max));
+  background: var(--color-dark);
+  color: var(--color-dark-text);
+  overflow: hidden;
+}
+
+.contact__visual {
+  position: absolute;
+  inset: var(--space-0);
+  z-index: 0;
+  background: var(--green-uplift);
+  opacity: 0.35;
+}
+
+.contact__visual::before,
+.contact__visual::after { display: none; }
+
+.contact__visual-label { display: none; }
+
+.contact__inner {
+  display: grid;
+  grid-area: main;
+  position: relative;
+  z-index: 2;
+  justify-items: start;
+  align-self: center;
+  gap: var(--space-4);
+  padding-block: var(--space-section);
+}
+
+.contact .eyebrow { color: var(--color-text-on-dark-muted); }
+
+.contact h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+
+.contact h2 em { color: var(--white); font-style: normal; }
+
+@media (max-width: 48rem) {
+  .contact { min-height: var(--size-visual-min); }
+  .contact__inner { padding-block: var(--space-6); }
+}

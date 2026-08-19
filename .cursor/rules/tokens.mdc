@@ -1,0 +1,24 @@
+---
+description: Token layers — primitive, semantic, component
+globs: styles/**/*.css
+alwaysApply: false
+---
+
+# Tokens file
+
+Follow `rules/02-token-layers.md` and `rules/11-css-tree.md`.
+
+`tokens.css` is imported first from `styles/index.css`. It defines **primitives** then **semantic** aliases only — no component selectors.
+
+```css
+:root {
+  --blue-600: #2563eb;
+  --color-action: var(--blue-600);
+}
+```
+
+- Primitives: swatches, font stacks, scale numbers
+- Semantics: roles (`--color-text`, `--font-heading`, `--space-section`)
+- Themes/scopes rebind semantics only — see `rules/07-scope.md`
+
+Do not put component selectors in `tokens.css`. Do not put hex in other CSS files.

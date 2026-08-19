@@ -1,0 +1,146 @@
+/* Design tokens — Starbucks-inspired retail system
+   Structure lives in named styles files
+   Components consume semantic tokens only */
+
+:root {
+  /* Primitive greens */
+  --green-starbucks: #006241;
+  --green-accent: #00754a;
+  --green-house: #1e3932;
+  --green-uplift: #2b5148;
+  --green-light: #d4e9e2;
+  --green-rewards-text: #33433d;
+
+  /* Primitive gold — Rewards ceremony only */
+  --gold: #cba258;
+  --gold-light: #dfc49d;
+  --gold-lightest: #faf6ee;
+
+  /* Primitive surfaces */
+  --white: #ffffff;
+  --neutral-cool: #f9f9f9;
+  --neutral-warm: #f2f0eb;
+  --ceramic: #edebe9;
+  --black: #000000;
+  --red: #c82014;
+  --yellow: #fbbc05;
+  --line-input: #d6dbde;
+  --line-hairline: #e7e7e7;
+
+  /* Primitive fonts — Inter substitutes SoDoSans */
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Lora", "Iowan Old Style", Georgia, serif;
+
+  /* Primitive space — Starbucks rem scale (1rem = 16px) */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 2.5rem;
+  --space-7: 3rem;
+  --space-8: 3.5rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+  --space-12: 6rem;
+  --space-16: 8rem;
+  --space-20: 10rem;
+
+  /* Primitive shape and motion */
+  --radius-none: 0;
+  --radius-sm: 0.25rem;
+  --radius-card: 0.75rem;
+  --radius-pill: 999rem;
+  --radius-full: 50%;
+  --shadow-none: none;
+  --shadow-card: 0 0 0.03125rem rgb(0 0 0 / 14%), 0 0.0625rem 0.0625rem rgb(0 0 0 / 24%);
+  --shadow-nav: 0 0.0625rem 0.1875rem rgb(0 0 0 / 10%), 0 0.125rem 0.125rem rgb(0 0 0 / 6%), 0 0 0.125rem rgb(0 0 0 / 7%);
+  --shadow-frap-base: 0 0 0.375rem rgb(0 0 0 / 24%);
+  --shadow-frap-ambient: 0 0.5rem 0.75rem rgb(0 0 0 / 14%);
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-expander: 300ms;
+  --ease-standard: ease;
+  --ease-expander: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --button-active-scale: 0.95;
+
+  /* Semantic color */
+  --color-bg: var(--neutral-warm);
+  --color-surface: var(--white);
+  --color-surface-alt: var(--ceramic);
+  --color-surface-muted: var(--neutral-cool);
+  --color-text: rgb(0 0 0 / 87%);
+  --color-text-muted: rgb(0 0 0 / 58%);
+  --color-text-on-dark: var(--white);
+  --color-text-on-dark-muted: rgb(255 255 255 / 70%);
+  --color-border: var(--line-hairline);
+  --color-action: var(--green-accent);
+  --color-action-hover: var(--green-starbucks);
+  --color-action-text: var(--white);
+  --color-brand-heading: var(--green-starbucks);
+  --color-dark: var(--green-house);
+  --color-dark-text: var(--white);
+  --color-dark-subtle: var(--green-uplift);
+  --color-dark-grid: var(--green-uplift);
+  --color-light-muted: var(--color-text-on-dark-muted);
+  --color-art-dark: var(--green-house);
+  --color-art-mid: var(--green-uplift);
+  --color-art-light: var(--green-light);
+  --color-accent-soft: var(--green-light);
+  --color-accent-strong: var(--green-accent);
+  --color-accent-veil: rgb(0 117 74 / 12%);
+  --color-accent-em: var(--green-starbucks);
+  --color-rewards: var(--gold);
+  --color-focus: var(--green-accent);
+  --color-overlay: rgb(30 57 50 / 72%);
+  --color-error: var(--red);
+  --color-valid-tint: hsl(160 32% 87% / 33%);
+
+  /* Semantic type */
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --font-utility: var(--font-sans);
+  --font-editorial: var(--font-serif);
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.8125rem;
+  --text-stat: 2.25rem;
+  --text-3xl: 3.625rem;
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-body-lg: 1.75;
+  --tracking-tight: -0.01em;
+  --tracking-normal: -0.01em;
+  --tracking-wide: 0.1em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-heading: 600;
+  --weight-body: 400;
+
+  /* Semantic layout */
+  --space-page: clamp(var(--space-3), 4vw, var(--space-6));
+  --space-section: clamp(var(--space-7), 10vw, var(--space-9));
+  --space-stack: var(--space-4);
+  --space-inline: var(--space-3);
+  --size-wrap: 90rem;
+  --size-reading: 40rem;
+  --line-default: 0.0625rem;
+  --line-heavy: 0.09375rem;
+  --size-icon: 1.25rem;
+  --size-mark: 2rem;
+  --size-header: 4.125rem;
+  --size-frap: 3.5rem;
+  --size-hero-min: 36rem;
+  --size-visual-min: 18rem;
+  --size-visual-mid: 22rem;
+  --size-visual-max: 34rem;
+  --size-service-card-min: 22rem;
+  --opacity-grid: 0.2;
+  --opacity-solid: 1;
+}

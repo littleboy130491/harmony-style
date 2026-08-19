@@ -1,0 +1,13 @@
+/* Capabilities — white card grid on warm canvas */
+
+.capabilities { background: var(--neutral-warm); }
+
+.capabilities__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+@media (max-width: 48rem) {
+  .capabilities__grid { grid-template-columns: 1fr; gap: var(--space-4); }
+}

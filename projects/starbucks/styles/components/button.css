@@ -1,0 +1,133 @@
+/* Button — Starbucks pill controls and Frap FAB
+   Colors and dimensions come from tokens
+   Layout position belongs to its parent section */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2rem;
+  padding: 0.4375rem var(--space-3);
+  border: var(--line-default) solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.button:active { transform: scale(var(--button-active-scale)); }
+
+.button span { font-size: var(--text-md); font-weight: var(--weight-regular); }
+
+.button--primary {
+  background: var(--color-action);
+  color: var(--color-action-text);
+  border-color: var(--color-action);
+}
+
+.button--primary:hover { background: var(--color-action-hover); border-color: var(--color-action-hover); }
+
+.button--dark {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+.button--dark:hover { background: rgb(0 0 0 / 85%); }
+
+.button--light {
+  background: var(--color-surface);
+  color: var(--color-action);
+  border-color: var(--color-surface);
+}
+
+.button--light:hover { background: var(--neutral-cool); }
+
+.button--header {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+.button--header:hover { background: rgb(0 0 0 / 85%); }
+
+.button--outline {
+  background: transparent;
+  color: var(--color-action);
+  border-color: var(--color-action);
+}
+
+.button--outline:hover { background: var(--color-accent-veil); }
+
+.button--outline-dark {
+  background: transparent;
+  color: var(--color-text-on-dark);
+  border-color: var(--color-text-on-dark);
+}
+
+.button--outline-dark:hover { background: rgb(255 255 255 / 8%); }
+
+.button--signin {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  padding: var(--space-1) var(--space-0);
+  border: var(--line-default) solid transparent;
+  background: transparent;
+  color: var(--color-action);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.text-link:active { transform: scale(var(--button-active-scale)); }
+
+.text-link:hover { color: var(--color-action-hover); }
+
+.text-link__play {
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  border: var(--line-default) solid currentColor;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+}
+
+.frap {
+  display: grid;
+  position: fixed;
+  z-index: 5;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  place-items: center;
+  width: var(--size-frap);
+  height: var(--size-frap);
+  padding: var(--space-0);
+  border: var(--space-0);
+  border-radius: var(--radius-full);
+  background: var(--color-action);
+  box-shadow: var(--shadow-frap-base), var(--shadow-frap-ambient);
+  color: var(--white);
+  cursor: pointer;
+  font-size: var(--text-xl);
+  transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.frap:active {
+  transform: scale(var(--button-active-scale));
+  box-shadow: var(--shadow-frap-base), 0 0.5rem 0.75rem rgb(0 0 0 / 0%);
+}

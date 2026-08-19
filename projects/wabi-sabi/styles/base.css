@@ -1,0 +1,51 @@
+/* Base — document defaults and elements
+   Brand values live in styles/tokens.css
+   Layout belongs in layout and section files */
+
+@font-face {
+  font-family: "Mona Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.1.0/files/mona-sans-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: var(--space-0);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-normal);
+}
+
+h1,
+h2,
+h3,
+p { margin: var(--space-0); }
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; }
+
+button,
+a { -webkit-tap-highlight-color: transparent; }
+
+button:focus-visible,
+a:focus-visible { outline: var(--line-heavy) solid var(--color-focus); outline-offset: var(--space-1); }
+
+dialog { color: inherit; }

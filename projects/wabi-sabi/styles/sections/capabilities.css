@@ -1,0 +1,281 @@
+/* Capabilities — three core services and card style explorations
+   Base card language lives in components/card.css
+   This file owns the grid and section-level style variants */
+
+.capabilities { background: var(--color-bg); }
+
+.capabilities + .capabilities {
+  padding-top: var(--space-0);
+  border-top: var(--line-default) solid var(--color-border);
+}
+
+.capabilities__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+/* Style — grid overlay: full-bleed image, dark panel, specs row */
+.capabilities--grid .capability-card {
+  min-height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-card-panel);
+  box-shadow: var(--shadow-md);
+}
+
+.capabilities--grid .capability-card__link {
+  display: grid;
+  grid-template-rows: minmax(14rem, 1.15fr) auto;
+  height: 100%;
+  margin-top: var(--space-0);
+  padding: var(--space-0);
+  color: var(--color-dark-text);
+  transition: transform var(--duration-normal) var(--ease-standard);
+}
+
+.capabilities--grid .capability-card__row h3,
+.capabilities--grid .capability-card__detail {
+  margin-top: var(--space-0);
+  padding: var(--space-0);
+}
+
+.capabilities--grid .capability-card__link:hover { transform: translateY(calc(var(--space-1) * -1)); }
+
+.capabilities--grid .capability-card__visual {
+  display: grid;
+  position: relative;
+  align-content: space-between;
+  min-height: 14rem;
+  overflow: hidden;
+  padding: var(--space-5);
+  background: var(--color-dark-subtle);
+}
+
+.capabilities--grid .capability-card__visual::after {
+  position: absolute;
+  inset: var(--space-0);
+  background: linear-gradient(180deg, transparent 42%, var(--color-overlay) 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.capabilities--grid .capability-card__visual--photo {
+  background:
+    linear-gradient(180deg, rgb(44 40 36 / 10%) 0%, rgb(44 40 36 / 28%) 100%),
+    url("../../assets/capability-card-reference.jpg") center / cover no-repeat;
+}
+
+.capabilities--grid .capability-card__visual--build {
+  background:
+    linear-gradient(180deg, rgb(44 40 36 / 18%) 0%, rgb(44 40 36 / 42%) 100%),
+    linear-gradient(145deg, var(--color-dark-subtle), var(--stone-800));
+}
+
+.capabilities--grid .capability-card__visual--build::before {
+  position: absolute;
+  right: 18%;
+  bottom: 22%;
+  width: 42%;
+  height: 48%;
+  border: var(--line-default) solid var(--color-accent-soft);
+  border-radius: 48% 52% 47% 53% / 55% 42% 58% 45%;
+  background: var(--color-accent-veil);
+  content: "";
+}
+
+.capabilities--grid .capability-card__visual--renew {
+  background:
+    linear-gradient(180deg, rgb(44 40 36 / 18%) 0%, rgb(44 40 36 / 42%) 100%),
+    linear-gradient(160deg, var(--moss-700), var(--stone-950));
+}
+
+.capabilities--grid .capability-card__visual--renew::before {
+  position: absolute;
+  inset: 24%;
+  border: var(--line-default) solid var(--color-accent-soft);
+  border-radius: var(--radius-full);
+  content: "";
+}
+
+.capabilities--grid .capability-card__badge {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(var(--space-2));
+  background: rgb(44 40 36 / 55%);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.capabilities--grid .capability-card__pager {
+  display: flex;
+  position: relative;
+  z-index: 1;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-16);
+}
+
+.capabilities--grid .capability-card__pager span {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-full);
+  background: rgb(250 248 244 / 28%);
+}
+
+.capabilities--grid .capability-card__pager span[aria-current="true"] { background: var(--color-dark-text); }
+
+.capabilities--grid .capability-card__body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6) var(--space-6);
+  backdrop-filter: blur(var(--space-4));
+  background: rgb(44 40 36 / 82%);
+}
+
+.capabilities--grid .capability-card__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.capabilities--grid .capability-card__row h3 {
+  padding: var(--space-0);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+}
+
+.capabilities--grid .capability-card__tag {
+  color: var(--color-dark-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.capabilities--grid .capability-card__detail {
+  margin: var(--space-0);
+  padding: var(--space-0);
+  color: var(--color-card-panel-muted);
+  font-size: var(--text-sm);
+}
+
+.capabilities--grid .capability-card__specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-0);
+  margin: var(--space-0);
+  padding-top: var(--space-4);
+  border-top: var(--line-default) solid var(--color-card-panel-border);
+}
+
+.capabilities--grid .capability-card__specs div {
+  display: grid;
+  gap: var(--space-1);
+  padding-inline: var(--space-3);
+  border-right: var(--line-default) solid var(--color-card-panel-border);
+  text-align: center;
+}
+
+.capabilities--grid .capability-card__specs div:first-child { padding-left: var(--space-0); }
+.capabilities--grid .capability-card__specs div:last-child { padding-right: var(--space-0); border-right: var(--space-0); }
+
+.capabilities--grid .capability-card__specs dt {
+  color: var(--color-card-panel-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+}
+
+.capabilities--grid .capability-card__specs dd {
+  margin: var(--space-0);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+/* Style B — outline: border only, inset image */
+.capabilities--outline .capabilities__grid { gap: var(--space-6); }
+
+.capabilities--outline .capability-card {
+  gap: var(--space-0);
+  padding: var(--space-6);
+  border: var(--line-default) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  box-shadow: var(--shadow-none);
+}
+
+.capabilities--outline .capability-card__image {
+  width: calc(100% - var(--space-0));
+  margin-bottom: var(--space-6);
+  border: var(--line-default) solid var(--color-border);
+  border-top: var(--line-default) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+}
+
+.capabilities--outline .capability-card h3 {
+  padding-inline: var(--space-0);
+  padding-top: var(--space-0);
+}
+
+.capabilities--outline .capability-card p {
+  padding-inline: var(--space-0);
+}
+
+.capabilities--outline .capability-card a {
+  padding: var(--space-8) var(--space-0) var(--space-0);
+  border-top: var(--line-default) solid var(--color-border);
+  width: 100%;
+}
+
+/* Style C — editorial: number-led, accent bar, no image */
+.capabilities--editorial .capabilities__grid { gap: var(--space-8); }
+
+.capabilities--editorial .capability-card {
+  gap: var(--space-4);
+  padding: var(--space-8);
+  border-left: var(--line-heavy) solid var(--color-action);
+  border-radius: var(--radius-none);
+  background: var(--color-surface-alt);
+  box-shadow: var(--shadow-none);
+}
+
+.capabilities--editorial .capability-card__index {
+  color: var(--color-action);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-light);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+}
+
+.capabilities--editorial .capability-card h3 {
+  padding: var(--space-0);
+  font-size: var(--text-lg);
+}
+
+.capabilities--editorial .capability-card p {
+  margin-top: var(--space-0);
+  padding: var(--space-0);
+}
+
+.capabilities--editorial .capability-card a {
+  padding: var(--space-0);
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 48rem) {
+  .capabilities__grid { grid-template-columns: 1fr; gap: var(--space-6); }
+
+  .capabilities--grid .capability-card__link { grid-template-rows: minmax(12rem, auto) auto; }
+
+  .capabilities--outline .capabilities__grid,
+  .capabilities--editorial .capabilities__grid { gap: var(--space-8); }
+}

@@ -1,0 +1,27 @@
+---
+description: Harmony style philosophy — tokens, scope, user-editable brand
+alwaysApply: true
+---
+
+# Harmony style
+
+Read and obey `/rules`. Start at `rules/README.md`.
+
+AI-generated UI must stay token-first so a user can change color, type, and space **globally or by named scope** without editing components.
+
+## Must
+
+- Visual values live in `styles/tokens.css` (create it before component styles).
+- CSS lives in `styles/` as named files (see `rules/11-css-tree.md`). App imports `styles/index.css` only.
+- UI uses **semantic** tokens (`--color-text`, `--font-body`, `--space-4`), never primitives or raw values.
+- Restyle by **rebinding tokens** (global / `[data-theme]` / `[data-scope]`), not by rewriting widgets.
+- When the user asks to change look: brand → tokens; layout of a block → that CSS file. Name the file and tokens.
+
+## Must not
+
+- Hex, `rgb()`, font names, magic `px`, one-off shadows in components or inline styles
+- CSS-in-JS, `style={{}}`, hashed CSS Module class names as the public API
+- Arbitrary Tailwind values like `p-[23px]` or `text-[#3b82f6]`
+- Page-level palettes that duplicate the brand
+
+Details: `rules/01-principles.md`, `rules/11-css-tree.md`, `rules/10-change-map.md`.

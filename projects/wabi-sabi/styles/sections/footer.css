@@ -1,0 +1,23 @@
+/* Footer — contact details and legal note
+   Global tokens own visual styling decisions
+   This file owns the closing information layout */
+
+.footer { padding-top: var(--space-16); background: var(--color-dark); border-top: var(--line-default) solid var(--color-dark-grid); color: var(--color-dark-text); }
+.footer__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); padding-bottom: var(--space-16); }
+.brand--footer { color: var(--color-dark-text); }
+.footer__grid > div:first-child > p { margin-top: var(--space-4); color: var(--color-light-muted); font-size: var(--text-sm); }
+.footer__office { display: grid; align-content: start; gap: var(--space-3); font-size: var(--text-sm); }
+
+.footer__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+}
+.footer__links a, .footer__office a { width: fit-content; transition: color var(--duration-fast) var(--ease-standard); }
+.footer__links a:hover, .footer__office a:hover { color: var(--color-accent-soft); }
+.footer__office p { color: var(--color-light-muted); font-family: var(--font-utility); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.footer__base { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-4); border-top: var(--line-default) solid var(--color-dark-grid); color: var(--color-light-muted); font-family: var(--font-utility); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+
+@media (max-width: 48rem) { .footer__grid { grid-template-columns: 1fr; gap: var(--space-10); } .footer__base { flex-direction: column; } }

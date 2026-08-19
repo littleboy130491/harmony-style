@@ -1,0 +1,45 @@
+/* Dialog — modal surface
+   Tokens define the surface and typography
+   Trigger location belongs in its section */
+
+.story-dialog {
+  width: min(calc(100% - var(--space-4)), var(--size-reading));
+  padding: var(--space-6);
+  border: var(--space-0);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.story-dialog::backdrop { background: var(--color-overlay); }
+
+.story-dialog h2 {
+  max-width: var(--size-reading);
+  margin-block: var(--space-4);
+  color: var(--color-brand-heading);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+
+.story-dialog p:last-child { color: var(--color-text-muted); }
+
+.story-dialog__close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: var(--space-5);
+  height: var(--space-5);
+  padding: var(--space-0);
+  border: var(--line-default) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+}
+
+.story-dialog__close:active { transform: scale(var(--button-active-scale)); }

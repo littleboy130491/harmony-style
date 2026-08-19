@@ -1,0 +1,134 @@
+/* Design tokens — wabi-sabi palette and rhythm
+   Structure lives in named styles files
+   Components consume semantic tokens only */
+
+:root {
+  /* Primitive palette — stone, clay, moss */
+  --stone-950: #2c2824;
+  --stone-800: #4a433c;
+  --stone-600: #7a7168;
+  --stone-400: #a89f94;
+  --stone-200: #d9d0c4;
+  --stone-100: #ebe4d8;
+  --stone-50: #f7f3eb;
+  --clay-700: #7a5a3e;
+  --clay-600: #9a7355;
+  --clay-400: #c4956a;
+  --clay-200: #dcc4a8;
+  --moss-700: #4a5642;
+  --moss-600: #5c6b52;
+  --moss-400: #8a9a7e;
+  --moss-200: #b8c4ae;
+  --white: #faf8f4;
+  --black: #1a1816;
+
+  /* Primitive fonts */
+  --font-sans: "Mona Sans", Arial, sans-serif;
+  --font-display: "Mona Sans", Arial, sans-serif;
+
+  /* Primitive space */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --space-40: 10rem;
+
+  /* Primitive shape and motion — soft, unhurried */
+  --radius-none: 0;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 999rem;
+  --shadow-none: none;
+  --shadow-sm: 0 0.25rem 1.25rem rgb(44 40 36 / 6%);
+  --shadow-md: 0 0.5rem 2rem rgb(44 40 36 / 10%);
+  --shadow-lg: 0 1rem 3rem rgb(44 40 36 / 14%);
+  --duration-fast: 240ms;
+  --duration-normal: 450ms;
+  --ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Semantic color */
+  --color-bg: var(--stone-50);
+  --color-surface: var(--white);
+  --color-surface-alt: var(--stone-100);
+  --color-text: var(--stone-950);
+  --color-text-muted: var(--stone-600);
+  --color-border: var(--stone-200);
+  --color-action: var(--clay-600);
+  --color-action-hover: var(--clay-700);
+  --color-action-text: var(--white);
+  --color-dark: var(--stone-950);
+  --color-dark-text: var(--stone-50);
+  --color-dark-subtle: var(--stone-800);
+  --color-dark-grid: var(--stone-600);
+  --color-light-muted: var(--stone-400);
+  --color-art-dark: var(--stone-800);
+  --color-art-mid: var(--stone-600);
+  --color-art-light: var(--stone-100);
+  --color-accent-soft: var(--clay-200);
+  --color-accent-strong: var(--clay-400);
+  --color-accent-veil: rgb(196 149 106 / 35%);
+  --color-accent-em: var(--moss-400);
+  --color-stat: var(--moss-600);
+  --color-focus: var(--clay-400);
+  --color-overlay: rgb(44 40 36 / 68%);
+  --color-card-panel: var(--stone-950);
+  --color-card-panel-muted: var(--stone-400);
+  --color-card-panel-border: rgb(250 248 244 / 12%);
+
+  /* Semantic type */
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-display);
+  --font-utility: var(--font-sans);
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-heading: 300;
+  --weight-body: 300;
+  --weight-emphasis: 400;
+  --text-xs: clamp(0.67rem, 0.62rem + 0.15vw, 0.75rem);
+  --text-sm: clamp(0.8rem, 0.76rem + 0.18vw, 0.9rem);
+  --text-md: clamp(0.95rem, 0.88rem + 0.3vw, 1.1rem);
+  --text-lg: clamp(1.15rem, 1.03rem + 0.55vw, 1.45rem);
+  --text-xl: clamp(1.7rem, 1.4rem + 1.3vw, 2.5rem);
+  --text-2xl: clamp(2.5rem, 1.9rem + 3.2vw, 5rem);
+  --text-stat: clamp(2.5rem, 1.8rem + 3vw, 4rem);
+  --text-3xl: clamp(3.7rem, 2.3rem + 6.2vw, 8rem);
+  --leading-tight: 1.04;
+  --leading-snug: 1.25;
+  --leading-normal: 1.75;
+  --tracking-tight: 0.02em;
+  --tracking-display: 0.04em;
+  --tracking-wide: 0.16em;
+
+  /* Semantic layout — generous negative space (ma) */
+  --space-page: clamp(var(--space-6), 5vw, var(--space-20));
+  --space-section: clamp(var(--space-24), 16vw, var(--space-40));
+  --space-stack: var(--space-8);
+  --space-inline: var(--space-6);
+  --size-wrap: 88rem;
+  --size-reading: 40rem;
+  --line-default: 0.0625rem;
+  --line-heavy: 0.09375rem;
+  --size-icon: 1.25rem;
+  --size-mark: 2.25rem;
+  --size-header: 5.5rem;
+  --size-hero-min: 44rem;
+  --size-visual-min: 20rem;
+  --size-visual-mid: 24rem;
+  --size-visual-max: 38rem;
+  --size-service-card-min: 24rem;
+  --opacity-grid: 0.18;
+  --opacity-solid: 0.85;
+}

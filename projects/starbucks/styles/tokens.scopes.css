@@ -1,0 +1,12 @@
+/* Scope tokens — Starbucks retail page character
+   Rebind semantic values for a region here
+   No structural layout belongs in this file */
+
+[data-scope="starbucks"] {
+  --color-action: var(--green-accent);
+  --color-action-hover: var(--green-starbucks);
+  --color-brand-heading: var(--green-starbucks);
+  --color-bg: var(--neutral-warm);
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
+}

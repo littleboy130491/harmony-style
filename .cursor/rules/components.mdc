@@ -1,0 +1,23 @@
+---
+description: Components consume semantic tokens; variants name the job
+globs: "**/*.{tsx,jsx,vue,html}"
+alwaysApply: false
+---
+
+# Components consume tokens
+
+Follow `rules/08-components.md` and `rules/07-scope.md`.
+
+- No inline colors, font names, or magic spacing; no `style={{}}` or CSS-in-JS
+- Classes match `styles/components/{name}.css` or `styles/sections/{name}.css`
+- Variants: `primary` / `ghost` / `danger` — not `blue` / `hero-special`
+- Page-only look: set `data-scope` (or theme) and rebind semantics
+- User restyles via tokens + that CSS file; do not scatter values in markup
+
+```html
+<!-- ❌ -->
+<section style="padding: 47px; color: #1a1a1a">
+
+<!-- ✅ -->
+<section class="section" data-scope="marketing">
+```

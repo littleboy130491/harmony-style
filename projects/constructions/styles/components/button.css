@@ -1,0 +1,58 @@
+/* Button — action and text-link controls
+   Colors and dimensions come from tokens
+   Layout position belongs to its parent section */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: var(--space-12);
+  padding: var(--space-3) var(--space-5);
+  border: var(--line-default) solid transparent;
+  border-radius: var(--radius-none);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+}
+
+.button span { font-size: var(--text-lg); font-weight: 400; }
+
+.button:hover { transform: translateY(calc(var(--space-1) * -1)); }
+
+.button--primary { background: var(--color-action); color: var(--color-action-text); }
+.button--primary:hover { background: var(--color-action-hover); }
+.button--dark { background: var(--color-dark); color: var(--color-dark-text); }
+.button--dark:hover { background: var(--color-action); }
+.button--light { background: var(--color-surface); color: var(--color-text); }
+.button--light:hover { background: var(--color-surface-alt); }
+.button--header { background: var(--color-dark); color: var(--color-dark-text); }
+.button--header:hover { background: var(--color-action); }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: fit-content;
+  padding: var(--space-1) var(--space-0);
+  border: var(--line-default) solid transparent;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.text-link:hover { color: var(--color-action); }
+
+.text-link__play {
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border: var(--line-default) solid currentColor;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+}

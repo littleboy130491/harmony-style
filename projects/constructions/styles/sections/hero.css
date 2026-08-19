@@ -1,0 +1,172 @@
+/* Hero — opening statement and project placeholder
+   Tokens set brand colors and spaciousness
+   This file owns the architectural visual structure */
+
+.hero {
+  display: grid;
+  grid-template-areas: "main";
+  position: relative;
+  min-height: var(--size-hero-min);
+  padding-top: var(--size-header);
+  background: var(--color-dark);
+  color: var(--color-dark-text);
+  overflow: hidden;
+}
+
+.hero::before {
+  position: absolute;
+  inset: var(--space-0);
+  z-index: 1;
+  background: linear-gradient(90deg, var(--color-dark) 22%, var(--color-overlay) 52%, transparent 78%);
+  content: "";
+  pointer-events: none;
+}
+
+.hero__visual {
+  display: flex;
+  grid-area: main;
+  position: relative;
+  align-items: end;
+  align-self: stretch;
+  min-height: 100%;
+  overflow: hidden;
+  padding: var(--space-6);
+  background: linear-gradient(135deg, var(--color-dark-subtle), var(--color-dark));
+}
+
+.hero__visual::before {
+  position: absolute;
+  inset: var(--space-0);
+  background-image: linear-gradient(var(--color-dark-grid) var(--line-default), transparent var(--line-default)), linear-gradient(90deg, var(--color-dark-grid) var(--line-default), transparent var(--line-default));
+  background-size: var(--space-8) var(--space-8);
+  content: "";
+  opacity: var(--opacity-grid);
+}
+
+.hero__grid {
+  display: grid;
+  grid-area: main;
+  position: relative;
+  z-index: 2;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  align-self: center;
+  padding-block: var(--space-16);
+}
+
+.hero__content {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-6);
+  max-width: min(var(--size-reading), 52%);
+}
+
+.hero .eyebrow { color: var(--color-light-muted); }
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+
+.hero__intro { max-width: var(--size-reading); color: var(--color-light-muted); font-size: var(--text-lg); }
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+
+.hero .text-link { color: var(--color-dark-text); }
+.hero .text-link:hover { color: var(--color-accent-soft); }
+
+.hero__visual-label {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-6);
+  right: var(--space-page);
+  color: var(--color-light-muted);
+  font-family: var(--font-utility);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.hero__sun {
+  position: absolute;
+  z-index: 0;
+  top: 16%;
+  right: 13%;
+  width: clamp(var(--space-24), 16vw, var(--space-32));
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  opacity: var(--opacity-solid);
+}
+
+.hero__building {
+  position: absolute;
+  z-index: 1;
+  bottom: var(--space-0);
+  border: var(--line-default) solid var(--color-accent-soft);
+}
+
+.hero__building--rear {
+  right: 8%;
+  width: 44%;
+  max-width: 36rem;
+  height: 66%;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(16.666% - var(--line-default)), var(--color-accent-soft) calc(16.666% - var(--line-default)), var(--color-accent-soft) 16.666%);
+}
+
+.hero__building--front {
+  display: grid;
+  right: 20%;
+  grid-template-columns: repeat(3, 1fr);
+  width: 50%;
+  max-width: 40rem;
+  height: 48%;
+  background: var(--color-dark);
+}
+
+.hero__building--front span { border-right: var(--line-default) solid var(--color-accent-soft); border-bottom: var(--line-default) solid var(--color-accent-soft); }
+.hero__building--front span:nth-child(3n) { border-right: var(--space-0); }
+.hero__building--front span:nth-last-child(-n+3) { border-bottom: var(--space-0); }
+
+.hero__caption {
+  display: grid;
+  position: absolute;
+  z-index: 2;
+  right: var(--space-page);
+  bottom: var(--space-6);
+  gap: var(--space-1);
+}
+
+.hero__caption p { font-size: var(--text-sm); font-weight: 700; }
+
+.hero__caption span {
+  color: var(--color-light-muted);
+  font-family: var(--font-utility);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+@media (max-width: 48rem) {
+  .hero { min-height: auto; }
+
+  .hero::before {
+    background: linear-gradient(180deg, var(--color-dark) 42%, var(--color-overlay) 68%, transparent 100%);
+  }
+
+  .hero__visual { min-height: var(--size-visual-min); }
+
+  .hero__grid { gap: var(--space-12); padding-bottom: var(--space-16); }
+
+  .hero__content { max-width: none; }
+
+  .hero__caption { right: var(--space-6); bottom: var(--space-6); }
+}

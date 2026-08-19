@@ -1,0 +1,14 @@
+---
+description: CSS folder tree, load order, one file per widget
+globs: styles/**/*.css
+alwaysApply: false
+---
+
+# CSS structure
+
+Follow `rules/11-css-tree.md` and `rules/12-css-authoring.md`.
+
+- `styles/index.css` — `@import` only, fixed order: tokens → theme → scopes → base → layout → components → sections → utilities
+- One widget/section → one file named after the block (`.hero` → `sections/hero.css`)
+- Stable BEM classes; no CSS in TSX; no hashed public class names
+- File brief at top; properties: layout → box → type → color → shape

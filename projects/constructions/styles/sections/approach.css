@@ -1,0 +1,18 @@
+/* Approach — collaboration statement and field-note visual
+   Brand roles and type are token-backed
+   This file owns the two-column presentation */
+
+.approach { background: var(--color-surface); }
+.approach__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-16); align-items: stretch; }
+.approach__visual { display: flex; position: relative; flex-direction: column; justify-content: space-between; min-height: clamp(var(--size-visual-mid), 38vw, var(--size-visual-max)); overflow: hidden; padding: var(--space-8); background: var(--color-accent-strong); color: var(--color-dark); }
+.approach__label { position: relative; z-index: 1; font-family: var(--font-utility); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
+.approach__visual p { position: relative; z-index: 1; font-family: var(--font-heading); font-size: var(--text-xl); letter-spacing: var(--tracking-tight); line-height: var(--leading-snug); }
+.approach__structure { display: grid; position: absolute; right: -5%; bottom: -8%; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); width: 92%; height: 78%; transform: skewY(-12deg); }
+.approach__structure i { border: var(--line-heavy) solid var(--color-dark); border-bottom: var(--space-0); }
+.approach__structure i:nth-child(even) { transform: translateY(var(--space-12)); }
+.approach__content { display: grid; align-content: center; justify-items: start; gap: var(--space-6); padding-block: var(--space-12); }
+.approach__content h2 { max-width: var(--size-reading); font-family: var(--font-heading); font-size: var(--text-2xl); letter-spacing: var(--tracking-tight); line-height: var(--leading-tight); }
+.approach__content > p:not(.eyebrow) { max-width: var(--size-reading); color: var(--color-text-muted); }
+.approach__content .button { margin-top: var(--space-4); }
+
+@media (max-width: 48rem) { .approach__grid { grid-template-columns: 1fr; gap: var(--space-10); } .approach__content { padding-block: var(--space-0); } }

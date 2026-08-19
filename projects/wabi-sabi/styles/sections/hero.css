@@ -1,0 +1,174 @@
+/* Hero — opening statement with organic stone visual
+   Tokens set brand colors and spaciousness
+   Wabi-sabi: imperfect circles, no grid, soft gradients */
+
+.hero {
+  display: grid;
+  grid-template-areas: "main";
+  position: relative;
+  min-height: var(--size-hero-min);
+  padding-top: var(--size-header);
+  background: var(--color-dark);
+  color: var(--color-dark-text);
+  overflow: hidden;
+}
+
+.hero::before {
+  position: absolute;
+  inset: var(--space-0);
+  z-index: 1;
+  background: linear-gradient(105deg, var(--color-dark) 28%, var(--color-overlay) 58%, transparent 82%);
+  content: "";
+  pointer-events: none;
+}
+
+.hero__visual {
+  display: flex;
+  grid-area: main;
+  position: relative;
+  align-items: end;
+  align-self: stretch;
+  min-height: 100%;
+  overflow: hidden;
+  padding: var(--space-6);
+  background: linear-gradient(160deg, var(--color-dark-subtle) 0%, var(--color-dark) 55%, var(--stone-800) 100%);
+}
+
+.hero__visual::before {
+  position: absolute;
+  inset: var(--space-0);
+  background: radial-gradient(ellipse 80% 60% at 72% 38%, var(--color-accent-veil) 0%, transparent 70%);
+  content: "";
+  opacity: var(--opacity-solid);
+}
+
+.hero__grid {
+  display: grid;
+  grid-area: main;
+  position: relative;
+  z-index: 2;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  align-self: center;
+  padding-block: var(--space-16);
+}
+
+.hero__content {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-8);
+  max-width: min(var(--size-reading), 52%);
+}
+
+.hero .eyebrow { color: var(--color-light-muted); }
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+}
+
+.hero__intro { max-width: var(--size-reading); color: var(--color-light-muted); font-size: var(--text-lg); font-weight: var(--weight-body); }
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-4);
+}
+
+.hero .text-link { color: var(--color-dark-text); font-weight: var(--weight-regular); }
+.hero .text-link:hover { color: var(--color-accent-soft); }
+
+.hero__visual-label {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-6);
+  right: var(--space-page);
+  color: var(--color-light-muted);
+  font-family: var(--font-utility);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.hero__sun {
+  position: absolute;
+  z-index: 0;
+  top: 14%;
+  right: 16%;
+  width: clamp(var(--space-20), 14vw, var(--space-32));
+  aspect-ratio: 1;
+  border-radius: 47% 53% 52% 48% / 48% 45% 55% 52%;
+  background: var(--color-accent-soft);
+  opacity: calc(var(--opacity-solid) * 0.7);
+}
+
+.hero__building {
+  position: absolute;
+  z-index: 1;
+  border: var(--line-default) solid var(--color-accent-soft);
+  border-radius: 42% 58% 55% 45% / 52% 44% 56% 48%;
+  background: transparent;
+}
+
+.hero__building--rear {
+  right: 10%;
+  bottom: 8%;
+  width: clamp(12rem, 28vw, 22rem);
+  height: clamp(10rem, 22vw, 18rem);
+  border-radius: 48% 52% 47% 53% / 55% 42% 58% 45%;
+  background: var(--color-accent-veil);
+  border-color: transparent;
+}
+
+.hero__building--front {
+  display: block;
+  right: 24%;
+  bottom: 18%;
+  width: clamp(8rem, 16vw, 14rem);
+  height: clamp(8rem, 16vw, 14rem);
+  border-radius: 53% 47% 50% 50% / 46% 54% 46% 54%;
+  background: var(--color-dark-subtle);
+  border-color: var(--color-accent-soft);
+}
+
+.hero__building--front span { display: none; }
+
+.hero__caption {
+  display: grid;
+  position: absolute;
+  z-index: 2;
+  right: var(--space-page);
+  bottom: var(--space-6);
+  gap: var(--space-2);
+}
+
+.hero__caption p { font-family: var(--font-heading); font-size: var(--text-md); font-weight: var(--weight-regular); font-style: italic; }
+
+.hero__caption span {
+  color: var(--color-light-muted);
+  font-family: var(--font-utility);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+@media (max-width: 48rem) {
+  .hero { min-height: auto; }
+
+  .hero::before {
+    background: linear-gradient(180deg, var(--color-dark) 42%, var(--color-overlay) 68%, transparent 100%);
+  }
+
+  .hero__visual { min-height: var(--size-visual-min); }
+
+  .hero__grid { gap: var(--space-12); padding-bottom: var(--space-16); }
+
+  .hero__content { max-width: none; }
+
+  .hero__caption { right: var(--space-6); bottom: var(--space-6); }
+}

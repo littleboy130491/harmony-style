@@ -1,0 +1,98 @@
+/* Contact — final conversion moment
+   Tokens define dark surface and action contrast
+   This file owns the spacious closing composition */
+
+.contact {
+  display: grid;
+  grid-template-areas: "main";
+  position: relative;
+  min-height: clamp(var(--size-visual-mid), 38vw, var(--size-visual-max));
+  background: var(--color-dark);
+  color: var(--color-dark-text);
+  overflow: hidden;
+}
+
+.contact::before {
+  position: absolute;
+  inset: var(--space-0);
+  z-index: 1;
+  background: linear-gradient(90deg, var(--color-overlay) 18%, transparent 78%);
+  content: "";
+  pointer-events: none;
+}
+
+.contact__visual {
+  position: absolute;
+  inset: var(--space-0);
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-dark-subtle), var(--color-dark));
+}
+
+.contact__visual::before {
+  position: absolute;
+  inset: var(--space-0);
+  background: radial-gradient(ellipse 70% 55% at 68% 42%, var(--color-accent-veil) 0%, transparent 72%);
+  content: "";
+  opacity: var(--opacity-solid);
+}
+
+.contact__visual::after {
+  position: absolute;
+  right: 12%;
+  bottom: 10%;
+  width: clamp(10rem, 24vw, 20rem);
+  height: clamp(10rem, 24vw, 20rem);
+  border: var(--line-default) solid var(--color-accent-soft);
+  border-radius: 47% 53% 52% 48% / 48% 45% 55% 52%;
+  background: transparent;
+  content: "";
+  opacity: 0.6;
+}
+
+.contact__visual-label {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-6);
+  right: var(--space-page);
+  color: var(--color-light-muted);
+  font-family: var(--font-utility);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.contact__inner {
+  display: grid;
+  grid-area: main;
+  position: relative;
+  z-index: 2;
+  justify-items: start;
+  align-self: center;
+  gap: var(--space-8);
+  padding-block: var(--space-section);
+}
+
+.contact .eyebrow { color: var(--color-light-muted); }
+
+.contact h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+}
+
+.contact h2 em { color: var(--color-accent-em); font-style: italic; font-weight: var(--weight-regular); }
+
+@media (max-width: 48rem) {
+  .contact { min-height: var(--size-visual-min); }
+
+  .contact::before {
+    background: linear-gradient(180deg, var(--color-overlay) 42%, transparent 100%);
+  }
+
+  .contact__visual::after { width: 56%; height: 58%; }
+
+  .contact__inner { padding-block: var(--space-16); }
+}

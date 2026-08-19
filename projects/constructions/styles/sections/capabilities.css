@@ -1,0 +1,8 @@
+/* Capabilities — three core services
+   Card visual language comes from components/card.css
+   This file owns only the services grid */
+
+.capabilities { background: var(--color-bg); }
+.capabilities__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+
+@media (max-width: 48rem) { .capabilities__grid { grid-template-columns: 1fr; gap: var(--space-6); } }

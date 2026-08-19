@@ -1,0 +1,54 @@
+/* Header — main navigation and identity
+   Tokens control brand, type, and spacing
+   Global width is set by styles/layout.css */
+
+.header {
+  display: flex;
+  position: absolute;
+  z-index: 2;
+  top: var(--space-0);
+  right: var(--space-0);
+  left: var(--space-0);
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--size-header);
+  padding: var(--space-4) var(--space-page);
+  color: var(--color-dark-text);
+}
+
+.brand { display: inline-flex; align-items: center; gap: var(--space-3); }
+
+.brand__mark { display: flex; align-items: end; gap: var(--space-1); width: var(--size-mark); height: var(--size-mark); }
+.brand__mark i { display: block; width: var(--space-1); background: currentColor; }
+.brand__mark i:nth-child(1) { height: var(--space-3); }
+.brand__mark i:nth-child(2) { height: var(--space-6); }
+.brand__mark i:nth-child(3) { height: var(--size-mark); }
+
+.brand__name { display: grid; font-family: var(--font-utility); font-size: var(--text-xs); font-weight: 500; letter-spacing: var(--tracking-wide); line-height: var(--leading-snug); text-transform: uppercase; }
+.brand__name span { color: var(--color-accent-soft); }
+
+.header__nav { display: flex; align-items: center; gap: var(--space-8); font-size: var(--text-sm); font-weight: 600; }
+.header__nav > a:not(.button) { transition: color var(--duration-fast) var(--ease-standard); }
+.header__nav > a:not(.button):hover { color: var(--color-accent-soft); }
+
+.nav-toggle { display: none; }
+
+@media (max-width: 48rem) {
+  .nav-toggle {
+    display: grid;
+    place-content: center;
+    gap: var(--space-1);
+    width: var(--space-10);
+    height: var(--space-10);
+    padding: var(--space-0);
+    border: var(--line-default) solid var(--color-border);
+    background: var(--color-dark);
+    color: var(--color-dark-text);
+    cursor: pointer;
+  }
+  .nav-toggle span:not(.u-sr-only) { display: block; width: var(--space-5); height: var(--line-default); background: currentColor; }
+  .header__nav { display: none; position: absolute; top: 100%; right: var(--space-page); left: var(--space-page); align-items: stretch; gap: var(--space-6); padding: var(--space-6); background: var(--color-dark); box-shadow: var(--shadow-lg); }
+  .header__nav a { padding-block: var(--space-2); }
+  .header[data-open="true"] .header__nav { display: flex; flex-direction: column; }
+  .header__nav .button { justify-content: space-between; }
+}
